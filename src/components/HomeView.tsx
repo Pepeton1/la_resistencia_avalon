@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { BookOpen, Monitor, RefreshCw, Smartphone, Users } from 'lucide-react';
+import { BookOpen, Home, Monitor, RefreshCw, Smartphone, Users } from 'lucide-react';
 import { ASSETS } from '../shared/avalon';
 import type { WsStatus } from '../hooks/useAvalonSocket';
 import { ConnectionBadge } from './ConnectionBadge';
@@ -96,20 +96,30 @@ export const HomeView: React.FC<HomeViewProps> = ({
   return (
     <div className="h-[100dvh] w-screen overflow-hidden flex flex-col bg-[radial-gradient(ellipse_at_top,_#172338_0%,_#0B0F17_70%)] text-[#F1ECE1]">
       {/* Subtle Top Bar */}
-      <header className="h-14 shrink-0 px-5 flex items-center justify-between gap-4 border-b border-white/10">
-        <div className="flex items-center gap-3">
-          <ConnectionBadge status={wsStatus} />
+      <header className="h-14 shrink-0 px-3 sm:px-5 flex items-center justify-between gap-2 border-b border-white/10">
+        <div className="flex items-center shrink-0">
+          <a
+            href="https://pepeton1.github.io/ficha_tablero/"
+            rel="noopener noreferrer"
+            title="Ir al menú principal"
+            aria-label="Inicio"
+            className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg border border-white/10 bg-white/5 hover:bg-white/10 text-xs font-medium text-slate-200 hover:text-white transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+          >
+            <Home className="w-3.5 h-3.5 text-[#C89B3C]" />
+            <span>Inicio</span>
+          </a>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <PWAInstallButton compact />
           <button
             type="button"
             onClick={() => setShowRules(true)}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-white/10 bg-white/5 hover:bg-white/10 text-xs font-medium text-slate-200 cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg border border-white/10 bg-white/5 hover:bg-white/10 text-xs font-medium text-slate-200 whitespace-nowrap shrink-0 cursor-pointer"
           >
             <BookOpen className="w-3.5 h-3.5 text-[#C89B3C]" />
             <span>Reglamento</span>
           </button>
-          <PWAInstallButton compact />
+          <ConnectionBadge status={wsStatus} />
         </div>
       </header>
 
